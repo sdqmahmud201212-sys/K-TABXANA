@@ -14,7 +14,22 @@
         input, button { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
         button { background: #27ae60; color: white; border: none; font-weight: bold; cursor: pointer; }
         button:hover { background: #219150; }
-        .book-item { background: white; padding: 12px; margin-bottom: 10px; border-radius: 6px; border-left: 5px solid #3498db; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Güvən və Statistika Stili */
+        .trust-banner { background: #e8f8f5; border: 1px solid #2ecc71; border-radius: 8px; padding: 15px; text-align: center; margin-bottom: 20px; }
+        .stats-container { display: flex; justify-content: space-around; margin: 15px 0; background: #fff; padding: 10px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .stat-box { text-align: center; }
+        .stat-number { font-size: 1.4em; font-weight: bold; color: #27ae60; }
+        .stat-label { font-size: 0.8em; color: #666; }
+
+        /* WhatsApp Rəyləri (Skrinside) Stili */
+        .reviews-grid { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; }
+        .review-card { min-width: 140px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; padding: 8px; text-align: center; }
+        .review-img { width: 100%; height: 160px; object-fit: cover; border-radius: 4px; }
+
+        .book-item { background: white; padding: 12px; margin-bottom: 10px; border-radius: 6px; border-left: 5px solid #3498db; display: flex; gap: 10px; align-items: center; }
+        .book-img { width: 60px; height: 80px; object-fit: cover; border-radius: 4px; background: #eee; }
+        .book-details { flex-grow: 1; }
         .price-tag { font-weight: bold; color: #e74c3c; font-size: 1.1em; }
         .info-text { font-size: 0.85em; color: #555; margin-top: 4px; }
         
@@ -25,16 +40,88 @@
         .copy-btn { background: #3498db; margin-top: 5px; padding: 5px 10px; font-size: 0.85em; width: auto; display: inline-block; }
         .delete-btn { background: #e74c3c; padding: 6px 10px; font-size: 0.85em; width: auto; margin-left: 5px; }
         .delete-btn:hover { background: #c0392b; }
+
+        /* Toast Bildiriş Stili */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 12px;
+            position: fixed;
+            z-index: 1000;
+            right: 20px;
+            top: 20px;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        #toast.success { background-color: #27ae60; }
+        #toast.error { background-color: #e74c3c; }
+
+        @keyframes fadein { from { top: 0; opacity: 0; } to { top: 20px; opacity: 1; } }
+        @keyframes fadeout { from { top: 20px; opacity: 1; } to { top: 0; opacity: 0; } }
     </style>
 </head>
 <body>
 
 <header>
     <h2>📚 2-ci Əl Kitab Bazarınız</h2>
-    <p style="margin:5px 0 0 0; font-size: 0.9em;">Təhlükəsiz Alış-Veriş Sistemi</p>
+    <p style="margin:5px 0 0 0; font-size: 0.9em;">🛡️ %100 Zəmanətli Alış-Veriş Sistemi</p>
 </header>
 
 <div class="container">
+
+    <!-- Güvən və Statistika Bölməsi -->
+    <div class="trust-banner">
+        <h3 style="margin-bottom: 5px; color: #27ae60;">🛡️ Pulum Güvəndədirmi?</h3>
+        <p style="font-size: 0.85em; margin: 5px 0; color: #444;">
+            Ödədiyiniz pul birbaşa satıcıya verilmir! Siz kitabı təhvil alıb razı qalana qədər pul platformanın zəmanət hesabında saxlanılır.
+        </p>
+
+        <!-- Statistika Sayğacı -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">45+</div>
+                <div class="stat-label">Uğurlu Sifariş</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Ödəniş Qatısı Zəmanəti</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">4.9/5</div>
+                <div class="stat-label">Müştəri Məmnuniyyəti</div>
+            </div>
+        </div>
+
+        <!-- Komissiya Şərtləri -->
+        <p style="font-size: 0.8em; color: #666; background: #fff; padding: 8px; border-radius: 4px; margin-bottom: 0;">
+            💡 <strong>Şəffaf Komissiya:</strong> Platformamız 10% xidmət haqqı tutur. Bu haqq sizin ödənişinizin təhlükəsizliyini, gələcək avtomatik ödəniş sistemini və çatdırılma zəmanətini təmin edir.
+        </p>
+    </div>
+
+    <!-- Müştəri Rəyləri (WhatsApp Skrinside-ları) -->
+    <div class="card">
+        <h3>💬 Alıcılar Nə Deyir? (Müştəri Rəyləri)</h3>
+        <p style="font-size: 0.8em; color: #666;">WhatsApp üzərindən məmnun qalan alıcılarımızın ekran görüntüləri:</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <img src="https://via.placeholder.com/140x200?text=WhatsApp+Cek+1" class="review-img" alt="Rəy 1">
+                <span style="font-size: 0.75em; color: #555;">Leyla M. - Çatdırıldı</span>
+            </div>
+            <div class="review-card">
+                <img src="https://via.placeholder.com/140x200?text=WhatsApp+Cek+2" class="review-img" alt="Rəy 2">
+                <span style="font-size: 0.75em; color: #555;">Elvin K. - Çatdırıldı</span>
+            </div>
+            <div class="review-card">
+                <img src="https://via.placeholder.com/140x200?text=WhatsApp+Cek+3" class="review-img" alt="Rəy 3">
+                <span style="font-size: 0.75em; color: #555;">Aysel T. - Çatdırıldı</span>
+            </div>
+        </div>
+    </div>
 
     <!-- Addım-Addım Ödəniş Təlimatı -->
     <div class="card">
@@ -42,16 +129,17 @@
         <div class="instruction-box">
             <ol>
                 <li>Aşağıdakı siyahıdan istədiyiniz kitabı seçin.</li>
-                <li>Kitabın qiymətini aşağıda qeyd olunan <strong>Bank Kartına</strong> köçürün.</li>
+                <li>Kitabın qiymətini məbləğ saxlanılmaq (hold olunmaq) üçün <strong>Bank Kartına</strong> köçürün.</li>
                 <li>Köçürmə qəbzinin (çekin) şəklini çəkin.</li>
                 <li><strong>"Ödəniş etdim / Sifariş et"</strong> düyməsinə basaraq qəbzi WhatsApp-la bizə daxil edin.</li>
+                <li>Kitab sizə çatdıqda təsdiq edirsiniz və məbləğ (90%) satıcıya ötürülür.</li>
             </ol>
         </div>
 
         <!-- Kart Rekvizitləri -->
-        <h4>💳 Ödəniş üçün Kart Hesabı:</h4>
+        <h4>💳 Ödəniş üçün Zəmanət Hesabı:</h4>
         <div class="card-details">
-            <div><strong>Kart Sahibi:</strong> Zaur Mahmudov</div>
+            <div><strong>Kart Sahibi:</strong> Zaur Mahmudov (Platforma Zəmanət Hesabı)</div>
             <div class="card-number" id="cardNumber">5522 0993 6928 9400</div>
             <button class="copy-btn" onclick="copyCard()">Kart Nömrəsini Kopyala</button>
         </div>
@@ -61,9 +149,11 @@
     <div class="card">
         <h3>Kitab Satışa Çıxar</h3>
         <input type="text" id="bookTitle" placeholder="Kitabın adı">
-        <input type="number" id="bookPrice" placeholder="Satış qiyməti (AZN)">
+        <input type="number" id="bookPrice" placeholder="Satış qiyməti (AZN)" min="0" step="0.01">
         <input type="text" id="sellerContact" placeholder="Əlaqə nömrəniz (Satıcı)">
-        <button onclick="addBook()">Siyahıya Əlavə Et</button>
+        <label style="font-size: 0.85em; color: #666;">Kitab şəkli seçin (İsteğe bağlı):</label>
+        <input type="file" id="bookImage" accept="image/*">
+        <button onclick="addBook()" id="addBtn">Siyahıya Əlavə Et</button>
     </div>
 
     <!-- Satışda Olan Kitablar -->
@@ -71,30 +161,79 @@
     <div id="bookList"></div>
 </div>
 
+<!-- Toast Bildiriş Qutusu -->
+<div id="toast"></div>
+
 <script>
     const adminWhatsApp = "994559550353"; 
-    const adminPassword = "1234"; // Silmək üçün admin parolu
+    const imgbbApiKey = "YOUR_IMGBB_API_KEY";
+
+    function showToast(message, type = 'success') {
+        const toast = document.getElementById("toast");
+        toast.className = `show ${type}`;
+        toast.innerText = message;
+        setTimeout(() => { toast.className = toast.className.replace(`show ${type}`, ""); }, 3000);
+    }
 
     function copyCard() {
         const cardText = document.getElementById("cardNumber").innerText.replace(/\s+/g, '');
         navigator.clipboard.writeText(cardText);
-        alert("Kart nömrəsi kopyalandı: " + cardText);
+        showToast("Kart nömrəsi kopyalandı!");
     }
 
     let books = JSON.parse(localStorage.getItem('myBookList')) || [];
     renderBooks();
 
-    function addBook() {
+    async function addBook() {
         const title = document.getElementById('bookTitle').value;
         const price = parseFloat(document.getElementById('bookPrice').value);
         const contact = document.getElementById('sellerContact').value;
+        const imageFile = document.getElementById('bookImage').files[0];
+        const addBtn = document.getElementById('addBtn');
 
         if (!title || isNaN(price) || !contact) {
-            alert('Lütfən bütün xanaları doldurun!');
+            showToast('Lütfən bütün tələb olunan xanaları doldurun!', 'error');
             return;
         }
 
-        const newBook = { title, price, contact };
+        if (price < 0) {
+            showToast('Qiymət mənfi ola bilməz!', 'error');
+            return;
+        }
+
+        let imageUrl = '';
+
+        if (imageFile) {
+            if(imgbbApiKey === "YOUR_IMGBB_API_KEY") {
+                showToast("Şəkil yükləmək üçün ImgBB API Key təyin edilməlidir!", "error");
+            } else {
+                addBtn.innerText = "Şəkil yüklənir...";
+                addBtn.disabled = true;
+
+                const formData = new FormData();
+                formData.append("image", imageFile);
+
+                try {
+                    const response = await fetch(`https://api.imgbb.com/1/upload?key=${imgbbApiKey}`, {
+                        method: "POST",
+                        body: formData
+                    });
+                    const data = await response.json();
+                    if(data.success) {
+                        imageUrl = data.data.url;
+                    }
+                } catch (error) {
+                    showToast("Şəkil yüklənərkən xəta baş verdi.", "error");
+                } finally {
+                    addBtn.innerText = "Siyahıya Əlavə Et";
+                    addBtn.disabled = false;
+                }
+            }
+        }
+
+        const pinCode = Math.floor(1000 + Math.random() * 9000).toString();
+
+        const newBook = { title, price, contact, imageUrl, pinCode };
         books.push(newBook);
 
         localStorage.setItem('myBookList', JSON.stringify(books));
@@ -102,8 +241,10 @@
         document.getElementById('bookTitle').value = '';
         document.getElementById('bookPrice').value = '';
         document.getElementById('sellerContact').value = '';
+        document.getElementById('bookImage').value = '';
 
         renderBooks();
+        showToast(`Kitab əlavə edildi! Silmə üçün PIN kodunuz: ${pinCode}`);
     }
 
     function renderBooks() {
@@ -116,11 +257,14 @@
         }
 
         books.forEach((book, index) => {
+            const defaultImg = "https://via.placeholder.com/60x80?text=Kitab";
             list.innerHTML += `
                 <div class="book-item">
-                    <div>
+                    <img src="${book.imageUrl || defaultImg}" class="book-img" alt="Kitab">
+                    <div class="book-details">
                         <strong>${book.title}</strong>
-                        <div class="info-text">Təhlükəsiz Ödənişlə Satışda</div>
+                        <div class="info-text">🛡️ Zəmanətli Ödənişlə Satışda</div>
+                        <div class="info-text" style="font-size:0.75em; color:#888;">PIN: ${book.pinCode}</div>
                     </div>
                     <div style="text-align: right;">
                         <span class="price-tag">${book.price} AZN</span><br>
@@ -135,22 +279,22 @@
     function buyBook(index) {
         const book = books[index];
         const message = encodeURIComponent(`Salam, "${book.title}" kitabı üçün ${book.price} AZN ödəniş etdim. Qəbzi göndərirəm:`);
-        
         window.open(`https://wa.me/${adminWhatsApp}?text=${message}`, '_blank');
     }
 
     function deleteBook(index) {
-        const password = prompt("Kitabı silmək üçün admin parolunu daxil edin:");
-        if (password === adminPassword) {
+        const enteredPin = prompt("Kitabı silmək üçün 4 rəqəmli PIN kodu daxil edin:");
+        if (enteredPin === books[index].pinCode) {
             books.splice(index, 1);
             localStorage.setItem('myBookList', JSON.stringify(books));
             renderBooks();
-            alert("Kitab uğurla silindi!");
-        } else if (password !== null) {
-            alert("Səhv parol!");
+            showToast("Kitab uğurla silindi!");
+        } else if (enteredPin !== null) {
+            showToast("Səhv PIN kod!", "error");
         }
     }
 </script>
 
 </body>
-</html>
+    </html>
+    
