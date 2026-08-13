@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-ci Əl Kitab Platforması</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; padding: 15px; background-color: #f4f4f9; color: #333; }
+        header { text-align: center; padding: 15px; background: #2c3e50; color: white; border-radius: 8px; }
+        .container { max-width: 600px; margin: 20px auto; }
+        .card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h3, h4 { margin-top: 0; color: #2c3e50; }
+        input, button { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #27ae60; color: white; border: none; font-weight: bold; cursor: pointer; }
+        button:hover { background: #219150; }
+        .book-item { background: white; padding: 12px; margin-bottom: 10px; border-radius: 6px; border-left: 5px solid #3498db; display: flex; justify-content: space-between; align-items: center; }
+        .price-tag { font-weight: bold; color: #e74c3c; font-size: 1.1em; }
+        .info-text { font-size: 0.85em; color: #555; margin-top: 4px; }
+        
+        .instruction-box { background: #eef7fc; border-left: 4px solid #3498db; padding: 12px; border-radius: 4px; margin-bottom: 15px; font-size: 0.9em; }
+        .instruction-box ol { margin: 5px 0 0 18px; padding: 0; }
+        .card-details { background: #f8f9fa; border: 1px dashed #27ae60; padding: 12px; border-radius: 6px; text-align: center; margin: 10px 0; }
+        .card-number { font-size: 1.2em; font-weight: bold; letter-spacing: 1px; color: #2c3e50; font-family: monospace; }
+        .copy-btn { background: #3498db; margin-top: 5px; padding: 5px 10px; font-size: 0.85em; width: auto; display: inline-block; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>📚 2-ci Əl Kitab Bazarınız</h2>
+    <p style="margin:5px 0 0 0; font-size: 0.9em;">Təhlükəsiz Alış-Veriş Sistemi</p>
+</header>
+
+<div class="container">
+
+    <!-- Addım-Addım Ödəniş Təlimatı -->
+    <div class="card">
+        <h3>💡 Necə Almalı? (Ödəniş Təlimatı)</h3>
+        <div class="instruction-box">
+            <ol>
+                <li>Aşağıdakı siyahıdan istədiyiniz kitabı seçin.</li>
+                <li>Kitabın qiymətini aşağıda qeyd olunan <strong>Bank Kartına</strong> köçürün.</li>
+                <li>Köçürmə qəbzinin (çekin) şəklini çəkin.</li>
+                <li><strong>"Ödəniş etdim / Sifariş et"</strong> düyməsinə basaraq qəbzi WhatsApp-la bizə daxil edin.</li>
+            </ol>
+        </div>
+
+        <!-- Kart Rekvizitləri -->
+        <h4>💳 Ödəniş üçün Kart Hesabı:</h4>
+        <div class="card-details">
+            <div><strong>Kart Sahibi:</strong> Zaur Mahmudov</div>
+            <div class="card-number" id="cardNumber">5522 0993 6928 9400</div>
+            <button class="copy-btn" onclick="copyCard()">Kart Nömrəsini Kopyala</button>
+        </div>
+    </div>
+
+    <!-- Kitab Əlavə Etmə Forması -->
+    <div class="card">
+        <h3>Kitab Satışa Çıxar</h3>
+        <input type="text" id="bookTitle" placeholder="Kitabın adı">
+        <input type="number" id="bookPrice" placeholder="Satış qiyməti (AZN)">
+        <input type="text" id="sellerContact" placeholder="Əlaqə nömrəniz (Satıcı)">
+        <button onclick="addBook()">Siyahıya Əlavə Et</button>
+    </div>
+
+    <!-- Satışda Olan Kitablar -->
+    <h3>Satışda Olan Kitablar</h3>
+    <div id="bookList"></div>
+</div>
+
+<script>
+    const adminWhatsApp = "994559550353"; 
+
+    function copyCard() {
+        const cardText = document.getElementById("cardNumber").innerText.replace(/\s+/g, '');
+        navigator.clipboard.writeText(cardText);
+        alert("Kart nömrəsi kopyalandı: " + cardText);
+    }
+
+    // Yaddaşdan kitabları yükləyirik
+    let books = JSON.parse(localStorage.getItem('myBookList')) || [];
+    renderBooks();
+
+    function addBook() {
+        const title = document.getElementById('bookTitle').value;
+        const price = parseFloat(document.getElementById('bookPrice').value);
+        const contact = document.getElementById('sellerContact').value;
+
+        if (!title || isNaN(price) || !contact) {
+            alert('Lütfən bütün xanaları doldurun!');
+            return;
+        }
+
+        const newBook = { title, price, contact };
+        books.push(newBook);
+
+        // Brauzer yaddaşına saxlayırıq
+        localStorage.setItem('myBookList', JSON.stringify(books));
+
+        document.getElementById('bookTitle').value = '';
+        document.getElementById('bookPrice').value = '';
+        document.getElementById('sellerContact').value = '';
+
+        renderBooks();
+    }
+
+    function renderBooks() {
+        const list = document.getElementById('bookList');
+        list.innerHTML = '';
+
+        if(books.length === 0) {
+            list.innerHTML = '<p style="color:#777;">Hələ ki satışda kitab yoxdur.</p>';
+            return;
+        }
+
+        books.forEach((book, index) => {
+            list.innerHTML += `
+                <div class="book-item">
+                    <div>
+                        <strong>${book.title}</strong>
+                        <div class="info-text">Təhlükəsiz Ödənişlə Satışda</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span class="price-tag">${book.price} AZN</span><br>
+                        <button style="width: auto; padding: 6px 12px; margin-top: 5px;" onclick="buyBook(${index})">Ödəniş etdim / Sifariş et</button>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function buyBook(index) {
+        const book = books[index];
+        const message = encodeURIComponent(`Salam, "${book.title}" kitabı üçün ${book.price} AZN ödəniş etdim. Qəbzi göndərirəm:`);
+        
+        window.open(`https://wa.me/${adminWhatsApp}?text=${message}`, '_blank');
+    }
+</script>
+
+</body>
+  </html>
+  
