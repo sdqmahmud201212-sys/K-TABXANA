@@ -23,6 +23,8 @@
         .card-details { background: #f8f9fa; border: 1px dashed #27ae60; padding: 12px; border-radius: 6px; text-align: center; margin: 10px 0; }
         .card-number { font-size: 1.2em; font-weight: bold; letter-spacing: 1px; color: #2c3e50; font-family: monospace; }
         .copy-btn { background: #3498db; margin-top: 5px; padding: 5px 10px; font-size: 0.85em; width: auto; display: inline-block; }
+        .delete-btn { background: #e74c3c; padding: 6px 10px; font-size: 0.85em; width: auto; margin-left: 5px; }
+        .delete-btn:hover { background: #c0392b; }
     </style>
 </head>
 <body>
@@ -71,6 +73,7 @@
 
 <script>
     const adminWhatsApp = "994559550353"; 
+    const adminPassword = "1234"; // Silmək üçün admin parolu
 
     function copyCard() {
         const cardText = document.getElementById("cardNumber").innerText.replace(/\s+/g, '');
@@ -78,7 +81,6 @@
         alert("Kart nömrəsi kopyalandı: " + cardText);
     }
 
-    // Yaddaşdan kitabları yükləyirik
     let books = JSON.parse(localStorage.getItem('myBookList')) || [];
     renderBooks();
 
@@ -95,7 +97,6 @@
         const newBook = { title, price, contact };
         books.push(newBook);
 
-        // Brauzer yaddaşına saxlayırıq
         localStorage.setItem('myBookList', JSON.stringify(books));
 
         document.getElementById('bookTitle').value = '';
@@ -124,6 +125,7 @@
                     <div style="text-align: right;">
                         <span class="price-tag">${book.price} AZN</span><br>
                         <button style="width: auto; padding: 6px 12px; margin-top: 5px;" onclick="buyBook(${index})">Ödəniş etdim / Sifariş et</button>
+                        <button class="delete-btn" onclick="deleteBook(${index})">Sil</button>
                     </div>
                 </div>
             `;
@@ -136,8 +138,19 @@
         
         window.open(`https://wa.me/${adminWhatsApp}?text=${message}`, '_blank');
     }
+
+    function deleteBook(index) {
+        const password = prompt("Kitabı silmək üçün admin parolunu daxil edin:");
+        if (password === adminPassword) {
+            books.splice(index, 1);
+            localStorage.setItem('myBookList', JSON.stringify(books));
+            renderBooks();
+            alert("Kitab uğurla silindi!");
+        } else if (password !== null) {
+            alert("Səhv parol!");
+        }
+    }
 </script>
 
 </body>
-  </html>
-  
+</html>
